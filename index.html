@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VaultRoute — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for VaultRoute — Automatic HTTPS Protection for Chrome.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 4L8 16v16c0 14.4 10.24 27.84 24 32 13.76-4.16 24-17.6 24-32V16L32 4z' fill='%230a0f0a' stroke='%2322c55e' stroke-width='4'/><path d='M27 33l5 5 10-12' stroke='%2322c55e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Outfit:wght@700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b07;
+      --surface: #0d130d;
+      --border: rgba(34, 197, 94, 0.12);
+      --border-bright: rgba(34, 197, 94, 0.25);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.08);
+      --green-glow: rgba(34, 197, 94, 0.15);
+      --text: #c8d8c8;
+      --text-muted: #6e846e;
+      --text-bright: #eaf4ea;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-bright) transparent;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15.5px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(34, 197, 94, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 197, 94, 0.018) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top glow */
+    body::after {
+      content: '';
+      position: fixed;
+      width: 800px;
+      height: 600px;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse, rgba(34, 197, 94, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 28px 100px;
+    }
+
+    /* ─── Header ─── */
+    .header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      text-decoration: none;
+    }
+
+    .logo svg {
+      width: 48px;
+      height: 48px;
+      filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.25));
+    }
+
+    .logo-text {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 38px;
+      color: #fff;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .header .effective {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .header .effective time {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .summary-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 10px 20px;
+      border-radius: 100px;
+      background: var(--green-dim);
+      border: 1px solid var(--border-bright);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.3px;
+    }
+
+    .summary-badge svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ─── Sections ─── */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--green);
+      background: var(--green-dim);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .section h2 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--text-bright);
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .section p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .section p strong {
+      color: var(--text-bright);
+      font-weight: 600;
+    }
+
+    /* Card blocks */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+    }
+
+    .card:hover {
+      border-color: var(--border-bright);
+    }
+
+    .no-collect-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+      margin-top: 12px;
+    }
+
+    .no-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .no-item .x {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .no-item .x svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    /* Local storage items */
+    .storage-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .storage-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .storage-row .icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--green-dim);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .storage-row .icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .storage-row .label {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-bright);
+    }
+
+    .storage-row .desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Permissions table */
+    .perm-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .perm-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .perm-item:first-child {
+      padding-top: 4px;
+    }
+
+    .perm-name {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--green);
+      background: var(--green-dim);
+      padding: 3px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .perm-desc {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Limited Use disclosure */
+    .disclosure-box {
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 8px;
+    }
+
+    .disclosure-box .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .check-item .check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--green-dim);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-item .check svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .footer a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header { animation: fadeUp 0.6s ease both; }
+    .section:nth-child(1) { animation: fadeUp 0.6s ease 0.1s both; }
+    .section:nth-child(2) { animation: fadeUp 0.6s ease 0.15s both; }
+    .section:nth-child(3) { animation: fadeUp 0.6s ease 0.2s both; }
+    .section:nth-child(4) { animation: fadeUp 0.6s ease 0.25s both; }
+    .section:nth-child(5) { animation: fadeUp 0.6s ease 0.3s both; }
+    .section:nth-child(6) { animation: fadeUp 0.6s ease 0.35s both; }
+    .footer { animation: fadeUp 0.6s ease 0.4s both; }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .wrapper { padding: 40px 20px 80px; }
+      .header h1 { font-size: 28px; }
+      .logo-text { font-size: 26px; }
+      .no-collect-list { grid-template-columns: 1fr; }
+      .section h2 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+  <header class="header">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4L8 16v16c0 14.4 10.24 27.84 24 32 13.76-4.16 24-17.6 24-32V16L32 4z" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="2.5"/>
+        <path d="M27 33l5 5 10-12" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">VaultRoute</span>
+    </a>
+    <h1>Privacy Policy</h1>
+    <p class="effective">Effective <time datetime="2026-03-16">March 16, 2026</time></p>
+    <div class="summary-badge">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M6 8l2 2 4-4" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="1" y="1" width="14" height="14" rx="3" stroke="#22c55e" stroke-width="1.5"/></svg>
+      Zero data collection · 100% local · Fully offline
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Intro -->
+    <div class="section">
+      <span class="section-label">Overview</span>
+      <h2>Our Commitment</h2>
+      <p>VaultRoute is committed to protecting your privacy. This policy explains what data VaultRoute accesses, how it is used, and how it is stored.</p>
+      <p>VaultRoute complies with the <strong>Chrome Web Store User Data Policy</strong>, including the Limited Use requirements. All processing happens entirely within your browser.</p>
+    </div>
+
+    <!-- Data Collection -->
+    <div class="section">
+      <span class="section-label">Data</span>
+      <h2>Data Collection</h2>
+      <p>VaultRoute does <strong>NOT</strong> collect, transmit, or share any personal data.</p>
+      <div class="card">
+        <div class="no-collect-list">
+          <div class="no-item">
+            <span class="x"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            No analytics or tracking
+          </div>
+          <div class="no-item">
+            <span class="x"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            No remote server calls
+          </div>
+          <div class="no-item">
+            <span class="x"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            No browsing history
+          </div>
+          <div class="no-item">
+            <span class="x"><svg viewBox="0 0 10 10" fill="none"><path d="M2 2l6 6M8 2l-6 6" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            No personal info gathered
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Local Storage -->
+    <div class="section">
+      <span class="section-label">Storage</span>
+      <h2>Local Storage</h2>
+      <p>VaultRoute stores the following data locally on your device using <strong>chrome.storage.local</strong>. This data never leaves your device and is not accessible to any external service.</p>
+      <div class="storage-grid">
+        <div class="storage-row">
+          <div class="icon"><svg viewBox="0 0 16 16" fill="none"><path d="M2 5h12M2 9h12M2 13h12" stroke="#22c55e" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+          <div><div class="label">Whitelist</div><div class="desc">Domains you exclude from HTTPS redirection</div></div>
+        </div>
+        <div class="storage-row">
+          <div class="icon"><svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#22c55e" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+          <div><div class="label">Custom Rules</div><div class="desc">URL redirect patterns you define</div></div>
+        </div>
+        <div class="storage-row">
+          <div class="icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="#22c55e" stroke-width="1.3"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2" stroke="#22c55e" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+          <div><div class="label">Settings</div><div class="desc">Theme, language, and extension on/off state</div></div>
+        </div>
+        <div class="storage-row">
+          <div class="icon"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13V6M8 13V3M13 13V8" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div><div class="label">Redirect Counter</div><div class="desc">Numeric count of redirects performed</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Permissions -->
+    <div class="section">
+      <span class="section-label">Permissions</span>
+      <h2>Permissions</h2>
+      <p>VaultRoute requests only the minimum permissions necessary. No other permissions are requested or used.</p>
+      <div class="card">
+        <div class="perm-item">
+          <span class="perm-name">activeTab</span>
+          <p class="perm-desc">Required to read the current tab's URL when you open the popup, so VaultRoute can display the protection status for the site you are visiting. Access is granted only when you click the extension icon and is limited to the active tab.</p>
+        </div>
+        <div class="perm-item">
+          <span class="perm-name">declarativeNetRequest</span>
+          <p class="perm-desc">Required to create rules that redirect HTTP requests to HTTPS. This is the core functionality of the extension.</p>
+        </div>
+        <div class="perm-item">
+          <span class="perm-name">declarativeNetRequestFeedback</span>
+          <p class="perm-desc">Required to count the number of redirects performed, displayed in the popup UI.</p>
+        </div>
+        <div class="perm-item">
+          <span class="perm-name">storage</span>
+          <p class="perm-desc">Required to save your whitelist, custom rules, and settings locally.</p>
+        </div>
+        <div class="perm-item">
+          <span class="perm-name">alarms</span>
+          <p class="perm-desc">Used to schedule periodic redirect count updates.</p>
+        </div>
+        <div class="perm-item">
+          <span class="perm-name">Host permission (http://*/*)</span>
+          <p class="perm-desc">Required to detect and redirect insecure HTTP connections across all websites.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Third-Party -->
+    <div class="section">
+      <span class="section-label">Third Parties</span>
+      <h2>Third-Party Services</h2>
+      <p>VaultRoute does not use any third-party services, APIs, SDKs, or analytics platforms. The extension operates entirely offline after installation. No data is shared with any third party.</p>
+    </div>
+
+    <!-- Limited Use Disclosure -->
+    <div class="section">
+      <span class="section-label">Compliance</span>
+      <h2>Chrome Web Store Limited Use Disclosure</h2>
+      <p>VaultRoute's use of information received from Chrome APIs adheres to the <strong>Chrome Web Store User Data Policy</strong>, including the Limited Use requirements:</p>
+      <div class="disclosure-box">
+        <div class="check-list">
+          <div class="check-item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2.5 2.5L8 3" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Data is used only to provide the extension's core functionality (HTTPS redirection)
+          </div>
+          <div class="check-item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2.5 2.5L8 3" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Data is not transferred to any third party
+          </div>
+          <div class="check-item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2.5 2.5L8 3" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Data is not used for advertising or creditworthiness purposes
+          </div>
+          <div class="check-item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2.5 2.5L8 3" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Data is not sold to any party
+          </div>
+          <div class="check-item">
+            <span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2.5 2.5L8 3" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            All data remains local to your browser
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Changes -->
+    <div class="section">
+      <span class="section-label">Updates</span>
+      <h2>Changes to This Policy</h2>
+      <p>If this policy is updated, changes will be reflected in a new version of the extension published to the Chrome Web Store. Continued use after an update constitutes acceptance of the revised policy.</p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>VaultRoute — Automatic HTTPS Protection for Chrome</p>
+    <p style="margin-top: 6px;">Questions? Open an issue on <a href="https://github.com/nickolasgodoy/VaultRoute" target="_blank" rel="noopener">GitHub</a>.</p>
+  </footer>
+</div>
+
+</body>
+</html>
